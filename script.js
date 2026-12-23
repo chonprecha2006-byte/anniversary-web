@@ -14,7 +14,12 @@ const $ = id => document.getElementById(id);
 const calm = false;   // เปลี่ยนเป็น true ถ้าอยากปิดอนิเมชั่น
 
 // ย่อ/ขยายเวที 16:9 ให้พอดีจอ
-function fit() { $('stage').style.scale = Math.min(innerWidth / 1600, innerHeight / 900); }
+// จอแนวตั้ง (มือถือ) ใช้เวที 750x1334 และจัดวางใหม่ด้วย class "portrait"
+function fit() {
+  const tall = innerHeight > innerWidth;
+  document.body.classList.toggle('portrait', tall);
+  $('stage').style.scale = tall ? Math.min(innerWidth / 750, innerHeight / 1334) : Math.min(innerWidth / 1600, innerHeight / 900);
+}
 
 // พื้นหลัง: กลีบกุหลาบร่วง และหัวใจลอยขึ้น
 const ctx = $('sky').getContext('2d');
@@ -22,7 +27,7 @@ let bits = [];
 function resize() {
   fit();
   $('sky').width = innerWidth; $('sky').height = innerHeight;
-  bits = Array.from({ length: 48 }, (_, i) => ({
+  bits = Array.from({ length: innerWidth < 700 ? 24 : 48 }, (_, i) => ({
     x: Math.random() * innerWidth, y: Math.random() * innerHeight,
     size: 8 + Math.random() * 11, speed: .35 + Math.random() * .6,
     phase: Math.random() * 6, petal: i % 3 > 0,
@@ -49,7 +54,7 @@ function draw(t) {
       ctx.fill();
     } else {
       ctx.font = s * 1.6 + 'px serif';
-      ctx.fillText('♥', 0, 0);
+      ctx.fillText('♥\uFE0E', 0, 0);
     }
     ctx.restore();
   }
@@ -75,9 +80,15 @@ function loadPlayer() {
     : '<a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=jKYvCcx3lxo">▶ ฟังบน YouTube</a>';
 }
 
+// มือถือไม่ยอมให้เพลงเล่นเอง จึงบอกให้แตะปุ่มเล่น
+function playHint() {
+  if (matchMedia('(pointer: coarse)').matches && $('player').querySelector('iframe'))
+    $('player').insertAdjacentHTML('afterbegin', '<p class="playhint">แตะ ▶ เพื่อฟังเพลงของเรา</p>');
+}
+
 function show(n) {
   document.querySelectorAll('.scene').forEach(s => s.classList.toggle('on', s.id === 's' + n));
-  if (n === 3 && !$('player').children.length) loadPlayer();
+  if (n === 3 && !$('player').children.length) { loadPlayer(); playHint(); }
   if (n < 3) $('player').innerHTML = '';   // หยุดเพลงเมื่อออกจากหน้า
 }
 
@@ -92,7 +103,7 @@ function burst(x, y, count) {
   for (let i = 0; i < count; i++) {
     const h = document.createElement('i');
     h.className = 'fx';
-    h.textContent = i % 3 ? '♥' : '✦';
+    h.textContent = i % 3 ? '♥\uFE0E' : '✦';
     h.style.cssText = `left:${x}px;top:${y}px;font-size:${14 + Math.random() * 30}px`;
     document.body.append(h);
     const a = Math.random() * Math.PI * 2, d = 90 + Math.random() * 280;
@@ -156,9 +167,10 @@ async function openLetter() {
   up.style.transform = closedUp;
   down.style.transform = closedDown;
   // ในซอง: กึ่งกลางอยู่ที่ y = 280 + 40 + 56.5 - 190 = 186.5 ส่วนกระดาษเต็มกึ่งกลางอยู่ที่ 450
-  const start = 'translateY(-263.5px) scale(.4286)';
-  packet.style.transform = start;
   $('stage').append(fold);
+  const dy = env.offsetTop + 40 + 56.5 - 190 - (fold.offsetTop + fold.offsetHeight / 2);
+  const start = `translateY(${dy}px) scale(${600 / fold.offsetWidth}, ${113 / (fold.offsetHeight * .334)})`;
+  packet.style.transform = start;
   // หน้ากระดาษตอนคลี่: ก็อปหน้าจดหมายจริงมาแบบไม่มีตัวอักษร แล้วแบ่งเป็น 3 ท่อน
   const sheet = document.querySelector('#s2 .paper').cloneNode(true);
   sheet.querySelector('#next').remove();
@@ -221,7 +233,7 @@ function fly(t) {
   plane.style.translate = `${x}px ${y}px`;
   if (!calm && t - lastHeart > 220) {
     lastHeart = t;
-    const h = addThing('trail', '♥');
+    const h = addThing('trail', '♥\uFE0E');
     h.style.translate = `${x}px ${y + 14}px`;
     setTimeout(() => h.remove(), 1500);
   }
@@ -268,10 +280,12 @@ function runAway(e) {
   $('yes').style.scale = 1 + escapes * .07;     // ปุ่ม "ต่อ" โตขึ้นทีละนิด รอบที่ 8 โตสุด
   if (escapes === MAX) {
     $('no').style.display = 'none';
-    $('yes').style.left = '675px';              // ย้ายมาอยู่กลางจอ (1600/2 - 250/2)
+    $('yes').style.left = $('stage').offsetWidth / 2 - 125 + 'px';   // ย้ายมาอยู่กลางจอ
     return;
   }
-  const spots = [[1200, 650], [60, 760], [1300, 520], [60, 540], [1250, 770], [90, 650], [1300, 620]];
+  const spots = document.body.classList.contains('portrait')
+    ? [[460, 1130], [40, 1130], [250, 1190], [470, 1060], [30, 1200], [300, 1100], [460, 1200]]
+    : [[1200, 650], [60, 760], [1300, 520], [60, 540], [1250, 770], [90, 650], [1300, 620]];
   const [x, y] = spots[(escapes - 1) % spots.length];
   $('no').style.left = x + 'px';
   $('no').style.top = y + 'px';
