@@ -1,0 +1,298 @@
+:root{--navy:#22305e;--red:#bd2c47;--cream:#faf6e9;--ease:cubic-bezier(.22,1,.36,1);--pop:cubic-bezier(.34,1.56,.64,1)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{height:100vh;overflow:hidden;background:linear-gradient(165deg,#f8f7fa,#c9d5ea);font-family:Mali,cursive;color:var(--navy)}
+button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
+h1,h2,h3,h4,.foot{font-family:'DM Serif Display',serif;font-weight:400}
+#sky{position:fixed;inset:0;pointer-events:none}
+/* เวที 16:9 */
+#stage{position:absolute;left:50%;top:50%;width:1600px;height:900px;margin:-450px 0 0 -800px}
+
+.scene{position:absolute;inset:0;opacity:0;visibility:hidden;transform:scale(.94);filter:blur(12px);
+  transition:opacity .9s var(--ease),transform 1.3s var(--ease),filter .9s,visibility .9s}
+.scene.on{opacity:1;visibility:visible;transform:none;filter:none}
+.title{position:absolute;top:60px;width:100%;text-align:center;font-size:56px}
+.title small{display:block;font-size:26px;color:var(--red);letter-spacing:12px}
+
+/* ---------- ซองจดหมาย ---------- */
+#env{position:absolute;left:480px;top:280px;width:640px;height:420px;filter:drop-shadow(0 34px 26px #22305e30);
+  animation:drop 1.4s var(--pop) both,float 4.5s 1.4s ease-in-out infinite}
+@keyframes drop{from{translate:0 -700px;rotate:-12deg}}
+@keyframes float{50%{translate:0 -20px;rotate:-1.2deg}}
+.front,.letter-peek,.flap,.seal,.hearts,.wave{position:absolute}
+.front{inset:0;z-index:3;padding:16px;background:repeating-linear-gradient(45deg,var(--red) 0 18px,#fff 18px 30px,var(--navy) 30px 48px,#fff 48px 60px)}
+.front b{display:block;height:100%;background:conic-gradient(at 50% 52%,#f3ecda 58deg,#e7dfc8 0 121deg,#eee6d2 0 239deg,#e7dfc8 0 302deg,#f3ecda 0)}
+.flap{z-index:4;left:16px;right:16px;top:16px;height:222px;background:#f6f0e0;clip-path:polygon(0 0,100% 0,50% 100%);
+  transform-origin:top;transition:transform 1s cubic-bezier(.65,0,.35,1),z-index 0s .5s}
+.seal{z-index:5;left:262px;top:178px;width:116px;height:116px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#d9566d,#991d35);
+  color:#fdeaec;font-size:56px;line-height:112px;box-shadow:0 6px 14px #0004;animation:beat 1.5s ease-in-out infinite;transition:opacity .4s,scale .5s}
+@keyframes beat{14%{scale:1.12}28%{scale:1}42%{scale:1.08}56%{scale:1}}
+.hearts{z-index:2;top:-84px;width:100%;display:flex;justify-content:center;align-items:flex-end;gap:14px}
+.hearts i{font-style:normal;font-size:72px;line-height:1;color:var(--red);animation:bob 2.2s ease-in-out infinite}
+.hearts i:nth-child(2){font-size:104px;color:var(--navy);animation-delay:-.7s}
+.hearts i:nth-child(3){animation-delay:-1.4s}
+@keyframes bob{50%{translate:0 -14px;rotate:8deg}}
+.wave{top:150px;width:60px;height:110px;border:6px solid transparent;border-radius:50%;animation:wave 1.6s ease-out infinite}
+.wave.l{left:-70px;border-left-color:var(--red)}
+.wave.r{right:-70px;border-right-color:var(--red)}
+@keyframes wave{from{opacity:.9;scale:.6}to{opacity:0;scale:1.4}}
+.letter-peek{z-index:1;left:46px;right:46px;top:30px;height:370px;background:linear-gradient(transparent 33px,#d8d3c8 33px 34px,transparent 0) 0 0/100% 34px var(--cream);transition:translate 1.4s .8s var(--ease)}
+#env.open{animation:none}
+.open .flap{transform:rotateX(180deg);z-index:0}
+.open .seal{opacity:0;scale:2}
+.open .letter-peek{translate:0 -250px}
+.open .wave,.open .hearts{display:none}
+.hint{position:absolute;top:780px;width:100%;text-align:center;font-size:30px;animation:blink 2s ease-in-out infinite}
+@keyframes blink{50%{opacity:.35}}
+
+/* ---------- จดหมาย ---------- */
+.paper{position:absolute;left:100px;top:55px;width:1400px;height:790px;background:var(--cream);box-shadow:0 28px 60px #22305e30;display:grid;grid-template-columns:560px 1fr}
+.on .paper{animation:unfold 1.3s var(--ease) both}
+@keyframes unfold{from{clip-path:inset(46% 0 46% 0);translate:0 60px}to{clip-path:inset(-60px);translate:0 0}}
+.tape{position:absolute;width:220px;height:46px;background:repeating-linear-gradient(60deg,#c9546aa6 0 16px,#7d93b8a6 16px 32px);rotate:-3deg}
+.paper>.tape{left:590px;top:-20px}
+header{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border-right:2px solid #bd2c4766}
+header h1{font-size:86px;line-height:1.05}
+header h1 span{display:block}
+header h3{font-size:56px;margin-top:14px}
+header p{margin-top:18px;color:var(--red);font-size:25px;letter-spacing:2px}
+.stamp{margin-bottom:46px;padding:16px 40px;border:4px double var(--red);border-radius:50%;color:var(--red);font-size:22px;letter-spacing:4px;rotate:-9deg}
+header>*{opacity:0}
+.on header>*{animation:rise 1.1s var(--ease) both}
+.on header .stamp{animation:slam .6s 1.6s var(--pop) both}
+.on header h1{animation-delay:.6s}.on header h3{animation-delay:.85s}.on header p{animation-delay:1.05s}
+@keyframes rise{from{opacity:0;translate:0 34px}to{opacity:1;translate:0 0}}
+@keyframes slam{from{opacity:0;scale:2.6}to{opacity:1;scale:1}}
+/* เส้นบรรทัด: ระยะ 44px เท่ากับ line-height ตัวหนังสือจึงนั่งบนเส้นพอดี */
+#letter{padding:54px 80px 0;font-size:28px;line-height:54px;background:linear-gradient(transparent 52px,#22305e2b 52px 53px,transparent 53px) 0 0/100% 54px}
+#letter p{margin-bottom:54px}
+#letter p:last-child{text-align:right;margin-bottom:0}
+.paper{grid-template-rows:100%}
+#letter{min-height:0;overflow:hidden}
+#letter span{display:block;height:54px;opacity:0}
+#letter span.show{animation:write 1.3s var(--ease) both}
+@keyframes write{from{opacity:0;clip-path:inset(0 100% 0 0);translate:-14px 0}to{opacity:1;clip-path:inset(-10px);translate:0 0}}
+#next{position:absolute;left:640px;bottom:28px;width:96px;height:96px;border-radius:50%;border:3px solid var(--red);background:#fff;color:var(--red);font-size:52px;scale:0;transition:scale .7s var(--pop)}
+#next.show{scale:1;animation:beat 1.3s ease-in-out infinite}
+
+/* ---------- รูปและเพลง ---------- */
+#back{position:absolute;left:36px;top:36px;z-index:6;height:100px;padding:0 48px;border-radius:50px;background:var(--red);color:#fff;font-size:40px;font-weight:600;box-shadow:0 10px 24px #22305e33;transition:scale .2s}
+#back:hover{scale:1.08}
+#back:active{scale:.95}
+.polaroid{position:absolute;left:210px;top:210px;width:540px;padding:24px 24px 18px;background:#fff;box-shadow:0 28px 50px #22305e38;text-align:center;opacity:0;transform-origin:50% 0}
+.polaroid .tape{left:160px;top:-22px}
+#photo{height:520px;display:flex;align-items:center;justify-content:center;background:#e3e8f2;font-size:24px;overflow:hidden}
+#photo img{width:100%;height:100%;object-fit:cover}
+figcaption{font-size:30px;padding-top:14px}
+.on .polaroid{animation:hang 1.5s .3s var(--pop) both,sway 5s 1.8s ease-in-out infinite}
+@keyframes hang{from{opacity:0;translate:0 -500px;rotate:-20deg}to{opacity:1;translate:0 0;rotate:-3deg}}
+@keyframes sway{0%,100%{rotate:-3deg}50%{rotate:0deg}}
+.music{position:absolute;left:860px;top:250px;width:560px;padding:40px;background:#ffffffcc;border-radius:36px;box-shadow:0 22px 50px #22305e26;opacity:0}
+.on .music{animation:rise 1.2s .6s var(--ease) both}
+.head{display:flex;gap:28px;align-items:center;margin-bottom:28px}
+.disc{width:130px;height:130px;flex:none;border-radius:50%;background:radial-gradient(circle,#fff 0 6px,var(--red) 7px 22px,#181c30 23px 36px,#333b5e 37px 38px,#181c30 39px 52px,#333b5e 53px 54px,#181c30 55px);position:relative;animation:spin 5s linear infinite}
+.disc::after{content:"";position:absolute;left:58px;top:8px;width:14px;height:36px;background:#ffffff38;border-radius:8px}
+@keyframes spin{to{rotate:360deg}}
+.music em{font-style:normal;color:var(--red);font-size:22px}
+.music h4{font-size:52px;line-height:1.1}
+.head span{font-size:24px}
+#player iframe{display:block;width:480px;height:270px;border:0;border-radius:18px}
+#player a{display:block;text-align:center;padding:16px;border-radius:40px;background:var(--navy);color:#fff;font-size:26px;text-decoration:none}
+.foot{position:absolute;left:860px;width:560px;top:790px;text-align:center;font-size:38px}
+
+/* หัวใจระเบิดตอนคลิก */
+.fx{position:fixed;z-index:9;pointer-events:none;color:var(--red);font-style:normal}
+#player a.alt{margin-top:12px;padding:8px;font-size:20px;background:none;color:var(--navy);text-decoration:underline}
+
+/* ===== วัตถุขยับได้ ===== */
+.thing{position:fixed;left:0;top:0;z-index:5;user-select:none;line-height:1}
+.balloon{top:auto;bottom:18vh;font-size:6vmin;pointer-events:none;animation:balloon 4s ease-in-out infinite}
+.balloon.b1{left:3vw}
+.balloon.b2{left:auto;right:4vw;animation-delay:-2s}
+@keyframes balloon{50%{translate:0 -60px;rotate:8deg}}
+.plane{font-size:5vmin;pointer-events:none}
+.trail{font-size:2.5vmin;color:var(--red);pointer-events:none;animation:fade 1.5s forwards}
+@keyframes fade{to{opacity:0;scale:.3;margin-top:40px}}
+.bear{left:4vw;top:auto;bottom:3vh;font-size:9vmin;cursor:grab;touch-action:none;animation:wiggle 2s ease-in-out infinite}
+.bear[style]{bottom:auto}
+.bear:active{cursor:grabbing;scale:1.2}
+@keyframes wiggle{25%{rotate:-8deg}75%{rotate:8deg}}
+
+
+/* ===== อนิเมชั่นคลี่จดหมายพับสามทบ ===== */
+.on .paper{animation:none}
+#s2.folding .paper{visibility:hidden}
+#s2.folding header>*,#s2.folding .paper .tape{animation:none!important}
+.fold{position:absolute;left:100px;top:55px;width:1400px;height:790px;perspective:2200px;pointer-events:none}
+.packet{position:absolute;inset:0;transform-style:preserve-3d}
+.panel{position:absolute;left:0;width:100%;height:33.4%;transform-style:preserve-3d}
+.panel i{position:absolute;inset:0;backface-visibility:hidden;background:linear-gradient(transparent 52px,#22305e2b 52px 53px,transparent 53px) 0 0/100% 54px var(--cream)}
+.panel i.back{transform:rotateY(180deg) rotateZ(180deg);background:linear-gradient(160deg,#f1ebd9,#e4dcc4)}
+.panel.mid{top:33.3%;box-shadow:0 30px 60px #22305e38}
+.panel.up{top:0;transform-origin:50% 100%}
+.panel.down{top:66.6%;transform-origin:50% 0}
+.panel.up .back::after{content:"♥";position:absolute;left:50%;top:50%;translate:-50% -50%;font-size:90px;color:var(--red)}
+.thing.plane,.thing.trail{z-index:-1}
+
+/* ===== เปิดซองแบบต่อเนื่อง ===== */
+/* จดหมายที่พับอยู่ในซอง หน้าตาเดียวกับทบบนตอนคลี่ */
+.letter-peek{left:20px;right:auto;top:40px;width:600px;height:113px;background:linear-gradient(160deg,#f1ebd9,#e4dcc4);transition:none}
+.letter-peek::after{content:"♥";position:absolute;left:50%;top:50%;translate:-50% -50%;font-size:39px;color:var(--red)}
+.open .letter-peek{translate:none}
+.open .flap{transition:transform 1.1s .45s cubic-bezier(.65,0,.35,1),z-index 0s 1s,filter 1.1s .45s;filter:brightness(.94)}
+.open .seal{animation:none;opacity:0;scale:1;transition:none}
+.half{position:absolute;z-index:6;left:262px;top:178px;width:116px;height:116px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#d9566d,#991d35);color:#fdeaec;font-size:56px;line-height:112px;text-align:center}
+.half.l{clip-path:polygon(0 0,52% 0,43% 28%,56% 49%,44% 72%,50% 100%,0 100%)}
+.half.r{clip-path:polygon(52% 0,100% 0,100% 100%,50% 100%,44% 72%,56% 49%,43% 28%)}
+.hint{transition:opacity .3s}
+#s1.opening .hint,#s1.opening .title{animation:none;opacity:0;transition:opacity .6s}
+.scene.instant{transition:none}
+
+/* ===== จัดหน้ารูปและเพลง: สองฝั่งสูงเท่ากัน อยู่กึ่งกลางจอ ===== */
+#s3 .title{top:45px}
+.polaroid{left:220px;top:190px;width:540px;height:620px}
+#photo{height:516px}
+.music{left:840px;top:190px;width:560px;height:620px;display:flex;flex-direction:column;justify-content:center}
+.head{margin-bottom:34px}
+.foot{left:0;width:100%;top:832px}
+.thing.plane,.thing.trail{margin-top:-9vh}
+
+/* ===== หัวเรื่องหน้าจดหมาย ===== */
+.paper header{justify-content:center;padding-bottom:110px}
+.paper header h1{font-size:96px;line-height:1.08}
+.paper header h3{margin-top:30px;font-size:54px}
+.paper header h3::before{content:"♥";display:block;margin-bottom:26px;font-size:30px;line-height:1;color:var(--red)}
+.paper header p{margin-top:26px;font-size:27px}
+
+/* ปุ่มหัวใจ มุมขวาบนของกระดาษ */
+.paper #next{left:auto;right:32px;top:32px;bottom:auto}
+
+/* จัดตำแหน่งรูปในกรอบ (เลขหลัง: น้อย = เห็นด้านบนมากขึ้น) */
+#photo img{object-position:50% 62%}
+
+/* ===== โทนโรแมนติก ===== */
+body{background:radial-gradient(circle at 50% 45%,#fff8f4 0,#ffe3e8 45%,#efc1d0 100%)}
+/* แสงนวลเป็นดวง ๆ */
+body::before{content:"";position:fixed;inset:-10%;z-index:-2;pointer-events:none;
+  background:radial-gradient(circle at 15% 25%,#fff9 0 5vmin,transparent 13vmin),radial-gradient(circle at 85% 20%,#ffd6a590 0 4vmin,transparent 14vmin),radial-gradient(circle at 78% 82%,#fff8 0 6vmin,transparent 15vmin),radial-gradient(circle at 22% 78%,#ff9fb566 0 5vmin,transparent 14vmin);
+  animation:glow 7s ease-in-out infinite alternate}
+@keyframes glow{to{opacity:.55;transform:scale(1.07)}}
+/* สายไฟประดับด้านบน */
+.lights{position:fixed;left:0;top:0;width:100%;display:flex;justify-content:space-around;pointer-events:none;border-top:2px solid #a8737f66}
+.lights i{width:9px;height:13px;margin-top:3px;border-radius:50%;background:#ffe2a8;box-shadow:0 0 12px 5px #ffc870aa;animation:twinkle 2.4s ease-in-out infinite}
+.lights i:nth-child(even){margin-top:16px;animation-delay:-1.2s}
+.lights i:nth-child(3n){animation-delay:-.6s}
+@keyframes twinkle{50%{opacity:.35;box-shadow:0 0 6px 2px #ffc87066}}
+.paper,.polaroid,.music{box-shadow:0 30px 70px #9c2f4a3d,0 0 60px #fff9}
+.music{background:#fffafbdd}
+.title{text-shadow:0 0 24px #fff}
+/* ลูกโป่งอยู่หลังกระดาษ ไม่บังเนื้อหา */
+.thing.balloon{z-index:-1}
+.thing.bear{left:1.5vw;font-size:7vmin}
+
+/* ===== ความช้าของการเปลี่ยนหน้า (วินาที ยิ่งมากยิ่งช้า) ===== */
+.scene{transition:opacity 1.6s var(--ease),transform 2.2s var(--ease),filter 1.6s,visibility 1.6s}
+.scene.instant{transition:none}
+.open .flap{transition:transform 1.7s .7s cubic-bezier(.65,0,.35,1),z-index 0s 1.55s,filter 1.7s .7s}
+.on .polaroid{animation:hang 2.4s .5s var(--pop) both,sway 5s 2.9s ease-in-out infinite}
+.on .music{animation:rise 1.9s 1s var(--ease) both}
+.on header h1{animation-duration:1.7s;animation-delay:.8s}
+.on header h3{animation-duration:1.7s;animation-delay:1.3s}
+.on header p{animation-duration:1.7s;animation-delay:1.7s}
+#letter span.show{animation-duration:1.8s}
+
+/* ===== ปุ่มไปหน้าต่อไป และหน้าคำถาม ===== */
+#more,#back4{position:absolute;top:36px;z-index:6;height:100px;padding:0 48px;border-radius:50px;background:var(--red);color:#fff;font-size:40px;font-weight:600;box-shadow:0 10px 24px #22305e33;transition:scale .2s}
+#more{right:36px}
+#back4{left:36px}
+#more:hover,#back4:hover{scale:1.08}
+.since{position:absolute;top:150px;width:100%;text-align:center;font-size:34px;color:var(--red)}
+.counter{position:absolute;top:215px;width:100%;display:flex;justify-content:center;gap:28px}
+.counter div{width:200px;padding:22px 0 16px;background:#fffafbee;border-radius:28px;box-shadow:0 18px 40px #9c2f4a30;text-align:center;font-size:26px}
+.counter b{display:block;font:400 84px/1.1 'DM Serif Display',serif}
+.ask{position:absolute;top:470px;width:100%;text-align:center;font:400 62px/1.4 'DM Serif Display',Mali,serif}
+#yes,#no{position:absolute;top:650px;height:110px;width:250px;border-radius:55px;font-size:42px;font-weight:600;box-shadow:0 14px 30px #9c2f4a40}
+#yes{left:510px;background:var(--red);color:#fff;transition:scale .4s var(--pop)}
+#no{left:840px;background:#fff;color:var(--navy);transition:left .35s var(--ease),top .35s var(--ease)}
+#s4.done #yes,#s4.done #no{display:none}
+#s4.done .ask{animation:beat 1.5s ease-in-out infinite}
+
+/* ===== หน้าใส่รหัส ===== */
+#s1:not(.on) #env{animation:none}
+.lock{position:absolute;left:570px;top:50px;width:460px;text-align:center}
+.lock h2{font-size:52px}
+.lock p{font-size:25px;color:var(--red)}
+.dots{display:flex;justify-content:center;gap:22px;margin:30px 0}
+.dots i{width:30px;height:30px;border-radius:50%;border:3px solid var(--red);transition:background .2s,scale .3s var(--pop)}
+.dots i.fill{background:var(--red);scale:1.2}
+.keys{display:grid;grid-template-columns:repeat(3,110px);gap:18px;justify-content:center}
+.keys button{height:110px;border-radius:50%;background:#fffafbee;font-size:42px;font-weight:600;box-shadow:0 10px 24px #9c2f4a30;transition:scale .15s}
+.keys button:hover{scale:1.07}
+.keys button:active{scale:.92;background:#ffd9e0}
+.keys button[data-k="0"]{grid-column:2}
+.keys button[data-k="del"]{font-size:34px}
+.lock.wrong{animation:shake .5s}
+@keyframes shake{20%,60%{translate:-24px 0}40%,80%{translate:24px 0}}
+
+/* ===== ฉากจดหมายเข้า ===== */
+.mail{position:absolute;left:650px;top:330px;width:300px;height:210px;filter:drop-shadow(0 26px 24px #9c2f4a55)}
+.mail svg{width:100%;height:100%}
+.badge{position:absolute;right:-24px;top:-26px;width:72px;height:72px;border-radius:50%;background:#ff3b30;color:#fff;font:600 40px/72px Mali,sans-serif;text-align:center;scale:0}
+#smail.on .mail{animation:flyin 1.8s var(--ease) both,float 3s 1.8s ease-in-out infinite}
+#smail.on .badge{animation:popin .6s 1.8s var(--pop) both,beat 1.4s 2.4s ease-in-out infinite}
+@keyframes flyin{0%{translate:-1000px 260px;rotate:-35deg;scale:.3}60%{translate:60px -90px;rotate:12deg;scale:1.1}100%{translate:0 0;rotate:0deg;scale:1}}
+@keyframes popin{to{scale:1}}
+.notice{position:absolute;left:450px;top:80px;width:700px;display:flex;gap:26px;align-items:center;padding:26px 34px;border-radius:36px;background:#fffffff2;box-shadow:0 24px 60px #9c2f4a40;text-align:left;font-size:27px;opacity:0;translate:0 -220px;transition:scale .2s}
+.notice:hover{scale:1.03}
+.notice b{display:block;font-size:34px}
+.notice .icon{flex:none;width:92px;height:92px;border-radius:24px;background:linear-gradient(160deg,#ff8aa5,#bd2c47);color:#fff;font-size:52px;line-height:92px;text-align:center}
+.notice time{margin-left:auto;align-self:flex-start;font-size:22px;color:#8a7f88}
+#smail.on .notice{animation:notify .9s 2.1s var(--pop) both}
+@keyframes notify{to{opacity:1;translate:0 0}}
+.tap{position:absolute;top:640px;width:100%;text-align:center;font-size:32px;opacity:0}
+#smail.on .tap{animation:rise 1s 2.8s var(--ease) both}
+
+/* ===== ซองจดหมายแบบสมจริง ===== */
+.front{border-radius:8px;box-shadow:inset 0 0 0 1px #0001}
+.front b{position:relative;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22608%22%20height%3D%22388%22%20viewBox%3D%220%200%20608%20388%22%3E%3Cdefs%3E%3Cfilter%20id%3D%22g%22%20x%3D%220%22%20y%3D%220%22%20width%3D%22100%25%22%20height%3D%22100%25%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%22.75%22%20numOctaves%3D%223%22%20stitchTiles%3D%22stitch%22/%3E%3CfeColorMatrix%20values%3D%220%200%200%200%20.45%20%200%200%200%200%20.34%20%200%200%200%200%20.2%20%200%200%200%20.2%200%22/%3E%3CfeComposite%20operator%3D%22in%22%20in2%3D%22SourceAlpha%22/%3E%3C/filter%3E%3Cfilter%20id%3D%22s%22%20x%3D%22-20%25%22%20y%3D%22-20%25%22%20width%3D%22140%25%22%20height%3D%22150%25%22%3E%3CfeDropShadow%20dx%3D%220%22%20dy%3D%223%22%20stdDeviation%3D%225%22%20flood-color%3D%22%235a3d1e%22%20flood-opacity%3D%22.3%22/%3E%3C/filter%3E%3C/defs%3E%3ClinearGradient%20id%3D%22b%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23e6dcc2%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23efe7d2%22/%3E%3C/linearGradient%3E%3ClinearGradient%20id%3D%22l%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%220%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23f6efdc%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23e9dfc4%22/%3E%3C/linearGradient%3E%3ClinearGradient%20id%3D%22r%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%220%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23e9dfc4%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23f6efdc%22/%3E%3C/linearGradient%3E%3ClinearGradient%20id%3D%22u%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23fbf6e8%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23efe6cd%22/%3E%3C/linearGradient%3E%3Cpath%20d%3D%22M0%200%20L292%20196%20Q304%20204%20292%20214%20L0%20388Z%22%20fill%3D%22url%28%23l%29%22%20filter%3D%22url%28%23s%29%22/%3E%3Cpath%20d%3D%22M0%200%20L292%20196%20Q304%20204%20292%20214%20L0%20388Z%22%20fill%3D%22%23000%22%20filter%3D%22url%28%23g%29%22/%3E%3Cpath%20d%3D%22M0%200%20L292%20196%20Q304%20204%20292%20214%20L0%20388Z%22%20fill%3D%22none%22%20stroke%3D%22%23fffdf6%22%20stroke-width%3D%221.5%22/%3E%3Cpath%20d%3D%22M608%200%20L316%20196%20Q304%20204%20316%20214%20L608%20388Z%22%20fill%3D%22url%28%23r%29%22%20filter%3D%22url%28%23s%29%22/%3E%3Cpath%20d%3D%22M608%200%20L316%20196%20Q304%20204%20316%20214%20L608%20388Z%22%20fill%3D%22%23000%22%20filter%3D%22url%28%23g%29%22/%3E%3Cpath%20d%3D%22M608%200%20L316%20196%20Q304%20204%20316%20214%20L608%20388Z%22%20fill%3D%22none%22%20stroke%3D%22%23fffdf6%22%20stroke-width%3D%221.5%22/%3E%3Cpath%20d%3D%22M0%20388%20L278%20186%20Q304%20168%20330%20186%20L608%20388Z%22%20fill%3D%22url%28%23u%29%22%20filter%3D%22url%28%23s%29%22/%3E%3Cpath%20d%3D%22M0%20388%20L278%20186%20Q304%20168%20330%20186%20L608%20388Z%22%20fill%3D%22%23000%22%20filter%3D%22url%28%23g%29%22/%3E%3Cpath%20d%3D%22M0%20388%20L278%20186%20Q304%20168%20330%20186%20L608%20388Z%22%20fill%3D%22none%22%20stroke%3D%22%23fffdf6%22%20stroke-width%3D%221.5%22/%3E%3C/svg%3E") 0 0/100% 100%}
+.front b::after{content:"ถึง พี่พลอย ♡";position:absolute;left:0;width:100%;bottom:30px;text-align:center;font:600 30px Mali,cursive;color:#6b4a3a}
+.flap{height:240px;clip-path:none;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22608%22%20height%3D%22240%22%20viewBox%3D%220%200%20608%20240%22%3E%3Cdefs%3E%3Cfilter%20id%3D%22g%22%20x%3D%220%22%20y%3D%220%22%20width%3D%22100%25%22%20height%3D%22100%25%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%22.75%22%20numOctaves%3D%223%22%20stitchTiles%3D%22stitch%22/%3E%3CfeColorMatrix%20values%3D%220%200%200%200%20.45%20%200%200%200%200%20.34%20%200%200%200%200%20.2%20%200%200%200%20.2%200%22/%3E%3CfeComposite%20operator%3D%22in%22%20in2%3D%22SourceAlpha%22/%3E%3C/filter%3E%3Cfilter%20id%3D%22s%22%20x%3D%22-20%25%22%20y%3D%22-20%25%22%20width%3D%22140%25%22%20height%3D%22150%25%22%3E%3CfeDropShadow%20dx%3D%220%22%20dy%3D%223%22%20stdDeviation%3D%225%22%20flood-color%3D%22%235a3d1e%22%20flood-opacity%3D%22.3%22/%3E%3C/filter%3E%3C/defs%3E%3ClinearGradient%20id%3D%22f%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23fdf9ee%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23ece2c8%22/%3E%3C/linearGradient%3E%3Cpath%20d%3D%22M0%200H608L330%20210Q304%20230%20278%20210Z%22%20fill%3D%22url%28%23f%29%22%20filter%3D%22url%28%23s%29%22/%3E%3Cpath%20d%3D%22M0%200H608L330%20210Q304%20230%20278%20210Z%22%20fill%3D%22%23000%22%20filter%3D%22url%28%23g%29%22/%3E%3Cpath%20d%3D%22M0%200H608L330%20210Q304%20230%20278%20210Z%22%20fill%3D%22none%22%20stroke%3D%22%23fffdf6%22%20stroke-width%3D%221.5%22/%3E%3C/svg%3E") 0 0/100% 100%}
+.seal,.half{top:174px;border-radius:47% 53% 49% 51%/52% 46% 54% 48%;background:radial-gradient(circle at 50% 50%,#a9213c 0 34px,#7c1128 36px,#c73a55 39px,transparent 42px),radial-gradient(circle at 34% 28%,#e0607a,#a51d38 55%,#751026);
+  color:#f3a9b6;text-shadow:0 -2px 1px #5c0a1c,0 2px 1px #e8798d;box-shadow:inset 0 3px 5px #ffffff55,inset 0 -6px 10px #00000055,0 8px 14px #3d0a1666}
+.letter-peek{box-shadow:0 2px 10px #5a3d1e33}
+/* ซองย่อส่วนในฉากจดหมายเข้า */
+.mail{left:621px;top:318px;width:358px;height:235px}
+.mini{position:relative;display:block;width:640px;height:420px;transform:scale(.56);transform-origin:0 0}
+.seal,.half{text-align:center}
+
+/* ===== ซองเล็กขยายเป็นซองจริงแบบต่อเนื่อง ===== */
+#smail.on .mail.go{animation:none}
+#env.arrived{animation:float 4.5s ease-in-out infinite}
+#env.arrived.open{animation:none}
+
+/* ===== ตราครั่ง ===== */
+.seal,.half{left:256px;top:170px;width:128px;height:128px;border-radius:0;font-size:0;box-shadow:none;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22128%22%20height%3D%22128%22%20viewBox%3D%220%200%20128%20128%22%3E%3Cdefs%3E%3CradialGradient%20id%3D%22w%22%20cx%3D%22.35%22%20cy%3D%22.3%22%20r%3D%22.8%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23d04a62%22/%3E%3Cstop%20offset%3D%22.6%22%20stop-color%3D%22%23a81f3a%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%237a1228%22/%3E%3C/radialGradient%3E%3ClinearGradient%20id%3D%22r%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%236d0d22%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23e0647b%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath%20d%3D%22M114.6%2050.4Q118.2%2064.0%20114.1%2077.3Q110.1%2090.6%20100.9%20101.2Q91.6%20111.9%2077.8%20114.7Q64.0%20117.6%2050.8%20113.7Q37.5%20109.9%2026.8%20100.8Q16.1%2091.7%2010.6%2077.8Q5.1%2064.0%209.4%2049.5Q13.7%2034.9%2024.4%2024.4Q35.1%2013.9%2049.5%2011.9Q64.0%209.9%2078.1%2012.6Q92.1%2015.3%20101.6%2026.0Q111.1%2036.8%20114.6%2050.4Z%22%20fill%3D%22url%28%23w%29%22/%3E%3Ccircle%20cx%3D%2264%22%20cy%3D%2264%22%20r%3D%2241%22%20fill%3D%22url%28%23r%29%22/%3E%3Ccircle%20cx%3D%2264%22%20cy%3D%2264%22%20r%3D%2237%22%20fill%3D%22%23a51d38%22/%3E%3Cpath%20d%3D%22M64%2084C40%2068%2036%2056%2040%2049c5-10%2019-9%2024%202%205-11%2019-12%2024-2%204%207%200%2019-24%2035Z%22%20fill%3D%22%2370102a%22%20transform%3D%22translate%281.5%202.5%29%22/%3E%3Cpath%20d%3D%22M64%2084C40%2068%2036%2056%2040%2049c5-10%2019-9%2024%202%205-11%2019-12%2024-2%204%207%200%2019-24%2035Z%22%20fill%3D%22%23e2788c%22%20transform%3D%22translate%28-1%20-1.2%29%22/%3E%3Cpath%20d%3D%22M64%2084C40%2068%2036%2056%2040%2049c5-10%2019-9%2024%202%205-11%2019-12%2024-2%204%207%200%2019-24%2035Z%22%20fill%3D%22%23bd2f4a%22/%3E%3Cpath%20d%3D%22M20%2046Q28%2024%2052%2014%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.3%22%20stroke-width%3D%225%22%20stroke-linecap%3D%22round%22/%3E%3C/svg%3E") center/100% 100% no-repeat;filter:drop-shadow(0 5px 5px #3d0a1650)}
+
+/* ===== จดหมายอยู่ข้างในช่องซอง ===== */
+/* ชั้นหลังของซอง (ด้านในช่อง) */
+.backing{position:absolute;inset:0;z-index:0;padding:16px;border-radius:8px;background:repeating-linear-gradient(45deg,var(--red) 0 18px,#fff 18px 30px,var(--navy) 30px 48px,#fff 48px 60px)}
+.backing b{display:block;height:100%;background:linear-gradient(#d9ccab,#eae1c9 60%)}
+/* ชั้นหน้า: เว้นช่องรูปตัว V ด้านบน จดหมายจึงโผล่ออกมาจากข้างในซอง */
+.front{clip-path:polygon(0 0,16px 16px,294px 202px,307px 194px,320px 193px,333px 194px,346px 202px,624px 16px,100% 0,100% 100%,0 100%)}
+.letter-peek{box-shadow:0 -3px 12px #5a3d1e40}
+
+/* เปิดฝาซองทันที ไม่หน่วงหลังซองขยาย */
+.open .flap{transition:transform 1.7s cubic-bezier(.65,0,.35,1),z-index 0s .85s,filter 1.7s}
+
+/* ตอนเริ่ม จดหมายอยู่ลึกสุดก้นซอง (ปีกซองบังมิด) */
+.letter-peek{transform:translateY(175px)}
+
+/* กระดาษตอนคลี่ ให้หน้าตาเหมือนจดหมายจริง แต่ไม่มีตัวอักษร */
+.panel i:not(.back){overflow:hidden;background:var(--cream)}
+.panel.up i:not(.back){overflow:visible;clip-path:inset(-30px 0 0 0)}
+.panel i .paper{left:0;top:0;box-shadow:none;animation:none}
+.panel.mid i .paper{top:-263px}
+.panel.down i .paper{top:-526px}
+.panel i header>*{visibility:hidden}
+
+/* ปุ่ม "ต่อ" เลื่อนมากลางจออย่างนุ่มนวล */
+#yes{transition:scale .4s var(--pop),left .5s var(--ease)}

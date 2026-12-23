@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Happy Anniversary · 1st Month</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Mali:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="sky"></canvas>
+  <main id="stage">
+
+    <!-- หน้าแรก: ใส่รหัส -->
+    <section id="s0" class="scene on">
+      <div class="lock" id="lock">
+        <h2>ใส่รหัสลับ ♡</h2>
+        <p id="msg">คำใบ้: วันที่เราคบกัน (วัน เดือน ปี)</p>
+        <div class="dots"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="keys"><button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button><button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button><button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button><button data-k="0">0</button><button data-k="del">⌫</button></div>
+      </div>
+    </section>
+
+    <!-- จดหมายเข้า -->
+    <section id="smail" class="scene">
+      <button class="notice">
+        <span class="icon">✉</span>
+        <span><b>คุณมีจดหมายใหม่ 💌</b>จาก ไนซ์ ถึง พี่พลอย</span>
+        <time>ตอนนี้</time>
+      </button>
+      <div class="mail">
+        <span class="mini"><span class="backing"><b></b></span><span class="front"><b></b></span><span class="flap"></span><span class="seal">♥</span></span>
+        <span class="badge">1</span>
+      </div>
+      <p class="tap">แตะเพื่อเปิดอ่าน</p>
+    </section>
+
+    <!-- หน้า 1: ซองจดหมาย -->
+    <section id="s1" class="scene">
+      <h2 class="title">มีจดหมายถึงเธอ</h2>
+      <button id="env" aria-label="เปิดซองจดหมาย">
+        <span class="wave l"></span><span class="wave r"></span>
+        <span class="hearts"><i>♥</i><i>♥</i><i>♥</i></span>
+        <span class="letter-peek"></span>
+        <span class="backing"><b></b></span><span class="front"><b></b></span>
+        <span class="flap"></span>
+        <span class="seal">♥</span>
+      </button>
+      <p class="hint">แตะที่ซองเพื่อเปิด</p>
+    </section>
+
+    <!-- หน้า 2: จดหมาย -->
+    <section id="s2" class="scene">
+      <article class="paper">
+        <span class="tape"></span>
+        <header>
+          <h1><span>Happy</span><span>Anniversary</span></h1>
+          <h3>1st Month</h3>
+          <p>— our little forever —</p>
+        </header>
+        <div id="letter"></div>
+        <button id="next" aria-label="ไปหน้าต่อไป">♥</button>
+      </article>
+    </section>
+
+    <!-- หน้า 3: รูปและเพลง -->
+    <section id="s3" class="scene">
+      <button id="back" aria-label="กลับ">‹ กลับ</button>
+      <button id="more">ต่อไป ›</button>
+      <h2 class="title">for you<small>♡ ♡ ♡</small></h2>
+      <figure class="polaroid">
+        <span class="tape"></span>
+        <div id="photo">วางรูปชื่อ photo.jpg ในโฟลเดอร์</div>
+        <figcaption id="caption"></figcaption>
+      </figure>
+      <div class="music">
+        <div class="head">
+          <div class="disc"></div>
+          <div><em>เพลงของเรา</em><h4>วันครบรอบ</h4><span>ฐา ขนิษ</span></div>
+        </div>
+        <div id="player"></div>
+      </div>
+      <p class="foot">Happy Anniversary ♡</p>
+    </section>
+
+    <!-- หน้า 4: ตัวนับเวลาและคำถาม -->
+    <section id="s4" class="scene">
+      <button id="back4">‹ กลับ</button>
+      <h2 class="title">เรื่องของเรา</h2>
+      <p class="since">คบกันมาตั้งแต่ 24 · 11 · 2026</p>
+      <div class="counter">
+        <div><b id="days">0</b>วัน</div>
+        <div><b id="hours">0</b>ชั่วโมง</div>
+        <div><b id="mins">0</b>นาที</div>
+        <div><b id="secs">0</b>วินาที</div>
+      </div>
+      <p class="ask" id="ask">เธอจะอยู่ด้วยกันเดือนที่ 2 เเละตลอดไปไหม</p>
+      <button id="yes">ต่อ ♥</button>
+      <button id="no">ไม่</button>
+    </section>
+
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
